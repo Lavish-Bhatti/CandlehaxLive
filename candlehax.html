@@ -627,6 +627,7 @@
       <input type="hidden" name="_subject" value="New message from Candlehax site">
       <input type="hidden" name="_captcha" value="false">
       <input type="hidden" name="_template" value="table">
+      <input type="hidden" name="_next" id="nextField" value="thank-you.html">
 
       <div class="field-row">
         <div>
@@ -649,7 +650,7 @@
       <button class="btn" type="submit" style="align-self:flex-start;">Send message</button>
     </form>
 
-    <p class="fallback">Prefer email directly? Reach me at <strong>lavishb644@gmail.com</strong>.</p>
+    <p class="fallback">Prefer email directly? Reach me at <strong>bhattilavish1@gmail.com</strong>.</p>
   </section>
 
 </div>
@@ -681,6 +682,17 @@
       setTimeout(() => { btn.textContent = original; }, 1500);
     });
   }
+
+  // Build an absolute URL to thank-you.html (relative to this page's own folder)
+  // so FormSubmit's _next redirect works whether the site is on 127.0.0.1,
+  // GitHub Pages, or your own domain.
+  (function(){
+    var nextField = document.getElementById('nextField');
+    if(nextField){
+      var base = window.location.href.substring(0, window.location.href.lastIndexOf('/') + 1);
+      nextField.value = base + 'thank-you.html';
+    }
+  })();
 </script>
 
 </body>
